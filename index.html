@@ -1,0 +1,150 @@
+```html
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waresha.pk - Har Khareedi Pe Barkat</title>
+    <meta name="description" content="Waresha.pk - Pakistan's premier e-commerce platform. Shop 50+ categories with blessings on every purchase. Free delivery over Rs. 3000.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F7B3F',
+                        secondary: '#FFD700',
+                    },
+                    fontFamily: {
+                        'ur': ['"Noto Nastaliq Urdu"', 'serif'],
+                    },
+                    backgroundImage: {
+                        'islamic-pattern': 'radial-gradient(circle at 25% 25%, #0F7B3F20 0%, transparent 50%), radial-gradient(circle at 75% 75%, #FFD70020 0%, transparent 50%)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #FFFFFF 0%, #F8FFF8 100%); }
+        .rtl { font-family: 'Noto Nastaliq Urdu', serif !important; }
+        .islamic-bg { background-image: 
+            repeating-conic-gradient(from 0deg at 10px 10px, #0F7B3F10 0deg 45deg, transparent 45deg 90deg),
+            repeating-conic-gradient(from 0deg at 40px 40px, #FFD70010 0deg 30deg, transparent 30deg 60deg); }
+        .glass { backdrop-filter: blur(10px); background: rgba(255,255,255,0.9); border: 1px solid rgba(255,255,255,0.2); }
+        .product-hover { transition: all 0.3s ease; }
+        .product-hover:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(15,123,63,0.2); }
+        .countdown { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-white to-green-50 text-gray-800 overflow-x-hidden">
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/923001234567?text=I%20want%20to%20order%20from%20Waresha.pk" class="fixed bottom-6 right-6 z-50 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-600 transition-all duration-300" target="_blank" title="Order via WhatsApp">
+        <i class="fab fa-whatsapp text-xl"></i>
+    </a>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 glass shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-col lg:flex-row justify-between items-center gap-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <svg class="w-12 h-12" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 80 Q30 60 40 80 T60 80 Q70 60 80 80" stroke="#0F7B3F" stroke-width="4" fill="none"/>
+                        <path d="M50 20 Q60 30 50 40 Q40 30 50 20" fill="#FFD700"/>
+                        <circle cx="45" cy="35" r="3" fill="#0F7B3F"/>
+                        <text x="25" y="90" font-family="serif" font-size="20" font-weight="bold" fill="#0F7B3F" text-anchor="middle">WARESHA</text>
+                        <text x="75" y="90" font-family="serif" font-size="16" fill="#FFD700" text-anchor="middle">.PK</text>
+                    </svg>
+                    <div class="hidden sm:block">
+                        <h1 id="site-title" class="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Waresha.pk</h1>
+                        <p id="tagline" class="text-sm text-primary font-medium">Har Khareedi Pe Barkat</p>
+                    </div>
+                </div>
+                <!-- Search & Actions -->
+                <div class="flex-1 max-w-md mx-4">
+                    <div class="relative">
+                        <input type="text" id="search-input" placeholder="Search products..." class="w-full px-4 py-2 rounded-full border-2 border-primary/20 focus:border-primary focus:outline-none glass shadow-inner transition-all">
+                        <button id="search-btn" class="absolute right-3 top-1/2 -translate-y-1/2 text-primary"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2 rtl:space-x-reverse">
+                    <button id="lang-toggle" class="px-3 py-1 bg-secondary/80 text-primary rounded-lg text-sm font-medium hover:bg-secondary transition">اردو</button>
+                    <div class="relative">
+                        <button id="login-btn" class="px-4 py-2 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition flex items-center space-x-1">
+                            <i class="fas fa-user"></i>
+                            <span id="login-text">Login</span>
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <button id="wishlist-btn" class="relative p-2 text-gray-600 hover:text-primary transition">
+                            <i class="fas fa-heart text-xl"></i>
+                            <span id="wishlist-count" class="absolute -top-2 -right-2 bg-secondary text-primary text-xs rounded-full px-2 py-0.5 min-w-[20px] text-center hidden">0</span>
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <button id="cart-btn" class="relative p-2 text-gray-600 hover:text-primary transition">
+                            <i class="fas fa-shopping-cart text-xl"></i>
+                            <span id="cart-count" class="absolute -top-2 -right-2 bg-secondary text-primary text-xs rounded-full px-2 py-0.5 min-w-[20px] text-center">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Nav Categories -->
+        <nav class="hidden md:block bg-white/80 backdrop-blur-sm border-t border-primary/10">
+            <div class="container mx-auto px-4">
+                <div class="flex overflow-x-auto pb-2" id="categories-nav">
+                    <!-- Categories populated by JS -->
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden pt-20 pb-20 islamic-bg bg-gradient-to-r from-primary/10 to-secondary/10">
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <h2 class="text-5xl md:text-7xl font-bold bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent mb-6 fade-in">Welcome to Blessings</h2>
+            <p id="hero-tagline" class="text-xl md:text-2xl text-gray-700 mb-8 max-w-3xl mx-auto fade-in">Discover 50+ categories with premium quality products. Free delivery over Rs. 3,000!</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#products" class="px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white rounded-full font-semibold text-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 fade-in">Shop Now</a>
+                <button id="flash-deals-btn" class="px-8 py-4 border-2 border-secondary text-secondary rounded-full font-semibold text-lg hover:bg-secondary hover:text-white transition-all duration-300 fade-in">Flash Deals</button>
+            </div>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-white/80"></div>
+    </section>
+
+    <!-- Filters -->
+    <section class="container mx-auto px-4 py-12">
+        <div class="glass p-6 rounded-2xl shadow-xl mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <div class="md:col-span-2">
+                    <label id="filter-price-label" class="block text-sm font-medium mb-2">Price Range: Rs. 0 - Rs. 100,000</label>
+                    <div class="flex space-x-2">
+                        <input type="number" id="price-min" class="flex-1 px-3 py-2 border rounded-lg focus:outline-none focus:border-primary" placeholder="Min" value="0">
+                        <input type="number" id="price-max" class="flex-1 px-3 py-2 border rounded-lg focus:outline-none focus:border-primary" placeholder="Max" value="100000">
+                    </div>
+                </div>
+                <select id="category-filter" class="px-4 py-2 border rounded-lg focus:outline-none focus:border-primary md:col-span-1">
+                    <option>All Categories</option>
+                </select>
+                <button id="clear-filters" class="px-6 py-2 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition md:col-span-1">Clear Filters</button>
+            </div>
+        </div>
+
+        <!-- Flash Deals -->
+        <div id="flash-section" class="hidden mb-16">
+            <div class="flex justify-between items-center mb-8">
+                <h3 id="flash-title" class="text-3xl font-bold text-primary">Flash Deals</h3>
+                <div class="flex items-center space-x-4 countdown">
+                    <div class="text-center">
+                        <div id="countdown-hours" class="text-2xl font-bold bg-secondary text-primary px-4 py-2 rounded-lg">00</div>
+                        <p class="text-sm">Hours</p>
+                    </div>
+                    <span class="text-2
